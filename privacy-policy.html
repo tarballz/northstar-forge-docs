@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Northstar Forge</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">Northstar Forge</a>
+      <nav>
+        <a href="changegate.html">ChangeGate</a>
+        <a href="flowlens.html">FlowLens</a>
+        <a href="security.html">Security &amp; Trust</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Privacy Policy</h1>
+    <p><strong>Effective Date:</strong> December 29, 2026 &bull; <strong>Vendor:</strong> Northstar Forge</p>
+
+    <div class="card">
+      <span class="badge">Runs on Atlassian &bull; Zero External Data Egress</span>
+      <p>
+        Northstar Forge Marketplace applications (including <strong>ChangeGate for Jira</strong> and <strong>FlowLens for Jira</strong>) are built exclusively on the <strong>Atlassian Forge</strong> platform with <strong>zero external data egress</strong>. Customer Jira data never leaves Atlassian's cloud infrastructure and is never transmitted to Northstar Forge servers or third-party sub-processors.
+      </p>
+    </div>
+
+    <h2>1. Data We Process &amp; Zero Personal Data (PII) Storage</h2>
+    <ul>
+      <li><strong>No Names, Emails, or Contact PII Stored:</strong> Neither ChangeGate nor FlowLens stores user names, email addresses, IP addresses, or profile avatars.</li>
+      <li><strong>Opaque Atlassian <code>accountId</code> References Only:</strong> When recording a change-control attestation or Four-Eyes peer sign-off, ChangeGate writes only opaque Atlassian <code>accountId</code> identifiers, UTC timestamps, risk classifications, user-entered rollback/test notes, and SHA-256 integrity hashes into native Jira Issue Entity Properties inside your own Jira Cloud tenant.</li>
+      <li><strong>Live Changelog Computation:</strong> FlowLens computes Time-in-Status and capacity metrics ephemerally at view time from your Jira issue changelogs and stores only project-level working-hours configuration (IANA timezone, workdays, start/end hours, and SLA thresholds) in Jira Project Entity Properties.</li>
+    </ul>
+
+    <h2>2. Data Residency, Retention &amp; Deletion</h2>
+    <p>
+      Because all configuration and governance metadata is stored inside native Jira Issue and Project Entity Properties within your host Atlassian Cloud instance:
+    </p>
+    <ul>
+      <li><strong>Geographic Data Residency:</strong> All data automatically inherits the exact geographic data-residency region configured for your Jira Cloud tenant (US, EU, Australia, Germany, Canada, Singapore, Japan, or other Atlassian-supported regions).</li>
+      <li><strong>Customer Ownership &amp; Deletion:</strong> Deleting an issue or project in Jira immediately deletes its associated entity properties. Uninstalling the app halts all processing immediately, and project administrators can clear properties at any time via standard Jira REST APIs.</li>
+    </ul>
+
+    <h2>3. Sub-Processors &amp; Third-Party Sharing</h2>
+    <p>
+      Northstar Forge uses <strong>zero external sub-processors</strong> for app runtime data processing. All compute and storage are executed exclusively by Atlassian Pty Ltd under Atlassian's Cloud Terms of Service and Data Processing Addendum.
+    </p>
+
+    <h2>4. GDPR &amp; CCPA Rights</h2>
+    <p>
+      Because Northstar Forge does not exfiltrate or store personal data outside your Atlassian Cloud instance, organizations retain full direct control over data access, rectification, and erasure inside Jira Cloud. For any privacy inquiry or support request, contact us via our public support portal at
+      <a href="https://github.com/tarballz/northstar-forge-docs/issues">github.com/tarballz/northstar-forge-docs/issues</a>.
+    </p>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Northstar Forge. All rights reserved.</span>
+    <span>
+      <a href="privacy-policy.html">Privacy Policy</a> &bull;
+      <a href="security.html">Security</a> &bull;
+      <a href="terms.html">End-User Terms</a>
+    </span>
+  </footer>
+</body>
+</html>

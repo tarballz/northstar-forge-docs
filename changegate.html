@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChangeGate for Jira Documentation — Northstar Forge</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">Northstar Forge</a>
+      <nav>
+        <a href="changegate.html">ChangeGate</a>
+        <a href="flowlens.html">FlowLens</a>
+        <a href="security.html">Security &amp; Trust</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>ChangeGate — SOC 2 &amp; Four-Eyes Change Control for Jira</h1>
+    <p>Administrator &amp; Auditor Quickstart Guide (SOC 2 CC8.1 / ISO 27001 A.8.32 / HIPAA / DORA).</p>
+
+    <h2>1. Attach the Zero-Compute Workflow Validator (2 Minutes)</h2>
+    <ol>
+      <li>In Jira Cloud, open <strong>Project Settings &rarr; Workflows</strong> and edit your production release or deployment workflow.</li>
+      <li>Click the deployment transition (for example <em>Ready for Prod &rarr; Deployed</em> or <em>In Review &rarr; Done</em>) and select <strong>Validators &rarr; Add validator</strong>.</li>
+      <li>Select <strong>ChangeGate — SOC 2 Four-Eyes &amp; Rollback Validator</strong> and click <strong>Publish Draft</strong>.</li>
+    </ol>
+
+    <h2>2. Daily Engineer &amp; Reviewer Flow</h2>
+    <ol>
+      <li><strong>Engineer Attestation:</strong> Open the <strong>ChangeGate — SOC 2 &amp; 4-Eyes Control</strong> panel on the Jira ticket, select the Risk Tier (<code>LOW</code>, <code>MEDIUM</code>, <code>HIGH</code>), enter CI/QA test evidence and rollback steps, and click <strong>Save Attestation</strong>.</li>
+      <li><strong>Independent Peer Sign-Off:</strong> A second team member opens the ticket, reviews the scope and rollback plan, and clicks <strong>Approve (4-Eyes Peer Sign-Off)</strong>. Self-approval by the attestor, assignee, or reporter is blocked automatically.</li>
+      <li><strong>Tamper Protection:</strong> If anyone edits the issue summary or description after approval, ChangeGate immediately flags <code>STALE_TAMPERED</code> and blocks deployment until re-approved.</li>
+    </ol>
+
+    <h2>3. Native JQL Search Fields</h2>
+    <pre><code>changeGateApproved = true AND changeGateRisk = "HIGH"
+changeGateBreakGlass = true ORDER BY updated DESC</code></pre>
+
+    <h2>4. Exporting Auditor Evidence Packs</h2>
+    <p>
+      Open your Jira project sidebar and click <strong>ChangeGate Audit Binder</strong>, then click <strong>Generate Auditor CSV Evidence Pack</strong>. Every ticket's SHA-256 chain is verified live before export, producing an auditor-ready CSV compatible with Vanta, Drata, Secureframe, and Big-4 evidence requests.
+    </p>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Northstar Forge. All rights reserved.</span>
+    <span>
+      <a href="privacy-policy.html">Privacy Policy</a> &bull;
+      <a href="security.html">Security</a> &bull;
+      <a href="terms.html">End-User Terms</a>
+    </span>
+  </footer>
+</body>
+</html>

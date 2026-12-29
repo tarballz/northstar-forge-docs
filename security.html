@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security &amp; Architecture — Northstar Forge</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">Northstar Forge</a>
+      <nav>
+        <a href="changegate.html">ChangeGate</a>
+        <a href="flowlens.html">FlowLens</a>
+        <a href="security.html">Security &amp; Trust</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Security &amp; Zero-Egress Architecture</h1>
+    <p>Designed for CISO, GRC, and enterprise procurement security reviews.</p>
+
+    <h2>1. Manifest Permission Scope Justification</h2>
+    <p>Both ChangeGate and FlowLens follow strict least-privilege scoping and omit all external network egress permissions (<code>permissions.external</code> is completely absent):</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Atlassian Scope</th>
+          <th>Why It Is Required</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>read:jira-work</code></td>
+          <td>Reads issue summaries, descriptions, assignees, reporters, status changelogs, and project/issue entity properties while respecting user browse permissions (<code>api.asUser()</code>).</td>
+        </tr>
+        <tr>
+          <td><code>write:jira-work</code></td>
+          <td>Writes ChangeGate cryptographic attestation seals and project governance/working-hours configurations into native Jira Issue and Project Entity Properties.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2. Cryptographic Controls &amp; CSV Injection Hardening</h2>
+    <ul>
+      <li><strong>SHA-256 Hash-Chained Audit Ledger:</strong> ChangeGate seals every attestation, Four-Eyes approval, and Break-Glass override using canonical key-sorted JSON and chained SHA-256 digests (`prevHash -> recordHash`), flagging any out-of-band property modification or post-approval ticket scope edit.</li>
+      <li><strong>Context-Verified Identity:</strong> All Forge resolvers derive actor <code>accountId</code>, <code>issueKey</code>, and <code>projectKey</code> exclusively from Atlassian Forge's signed runtime execution context, preventing client payload spoofing.</li>
+      <li><strong>OWASP CSV Formula-Injection Protection:</strong> All auditor and engineering CSV exports neutralize leading spreadsheet formula triggers (<code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, <code>\t</code>, <code>\r</code>) before download.</li>
+    </ul>
+
+    <h2>3. Vulnerability Disclosure</h2>
+    <p>
+      To report a suspected security issue, open an advisory ticket on
+      <a href="https://github.com/tarballz/northstar-forge-docs/issues">github.com/tarballz/northstar-forge-docs/issues</a>.
+      We acknowledge security reports within 24 hours.
+    </p>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Northstar Forge. All rights reserved.</span>
+    <span>
+      <a href="privacy-policy.html">Privacy Policy</a> &bull;
+      <a href="security.html">Security</a> &bull;
+      <a href="terms.html">End-User Terms</a>
+    </span>
+  </footer>
+</body>
+</html>

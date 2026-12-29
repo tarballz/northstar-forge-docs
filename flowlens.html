@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowLens for Jira Documentation — Northstar Forge</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">Northstar Forge</a>
+      <nav>
+        <a href="changegate.html">ChangeGate</a>
+        <a href="flowlens.html">FlowLens</a>
+        <a href="security.html">Security &amp; Trust</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>FlowLens — Business-Hours Time in Status &amp; Sprint Bottleneck Radar</h1>
+    <p>Engineering Manager, Scrum Master &amp; JSM Delivery Guide.</p>
+
+    <h2>1. Configure Project Working Hours &amp; Status SLAs</h2>
+    <ol>
+      <li>In any Jira project sidebar, open <strong>FlowLens Bottleneck &amp; Capacity Matrix</strong>.</li>
+      <li>Set your team's IANA timezone (e.g. <code>America/New_York</code>, <code>Europe/London</code>, or <code>UTC</code>) and status SLA threshold in working hours (default <code>16h</code> = 2 working days), then click <strong>Save Working Schedule</strong>.</li>
+      <li>Configuration is stored directly inside your Jira Project Entity Properties (zero external servers, zero Forge KVS usage).</li>
+    </ol>
+
+    <h2>2. Issue-Level Working Hours &amp; QA Bounce Diagnostics</h2>
+    <p>
+      Open the <strong>FlowLens — Business-Hours Time in Status</strong> panel on any Jira ticket to view exact working hours vs 24x7 calendar hours per status, Active Cycle Time (excluding backlog wait time), Total Lead Time, and QA/Reopen bounce counts.
+    </p>
+
+    <h2>3. Sprint Bottlenecks &amp; Engineer Availability</h2>
+    <ul>
+      <li><strong>Workflow Status Bottlenecks:</strong> Compares <code>P50</code> (median), <code>P85</code>, and <code>Max</code> working hours across every active workflow state so review or QA queues surface immediately.</li>
+      <li><strong>Hours-Level Engineer Availability:</strong> Compares each assignee's remaining estimated hours against effective weekly focus capacity (e.g. <code>40h &times; 0.8 = 32h</code>), labeling load bands as <code>UNDER</code>, <code>OPTIMAL</code>, or <code>OVERLOADED</code> so managers can route urgent hotfixes without status meetings.</li>
+    </ul>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Northstar Forge. All rights reserved.</span>
+    <span>
+      <a href="privacy-policy.html">Privacy Policy</a> &bull;
+      <a href="security.html">Security</a> &bull;
+      <a href="terms.html">End-User Terms</a>
+    </span>
+  </footer>
+</body>
+</html>
