@@ -35,16 +35,16 @@
       </thead>
       <tbody>
         <tr>
-          <td><code>storage:app</code> <em>(ChangeGate)</em></td>
-          <td>Stores authoritative Four-Eyes approvals, project policies, and SHA-256 hash-chained audit ledgers in app-isolated Atlassian Forge Storage so regular Jira users cannot tamper with governance records via Jira's issue-property REST APIs.</td>
+          <td><code>storage:app</code></td>
+          <td>Stores ChangeGate's authoritative Four-Eyes approvals, project policies, and SHA-256 hash-chained audit ledgers — plus FlowLens's per-project working-hours schedules — in app-isolated Atlassian Forge Storage so regular Jira users cannot tamper with governance records via Jira's issue-property REST APIs and FlowLens requires zero Jira write scopes.</td>
         </tr>
         <tr>
           <td><code>read:jira-work</code></td>
           <td>Reads issue summaries, ADF descriptions (including embedded links), assignees, reporters, status changelogs, and user edit permissions (<code>api.asUser()</code>).</td>
         </tr>
         <tr>
-          <td><code>write:jira-work</code></td>
-          <td>Syncs non-authoritative string JQL search flags (<code>changeGateApproved</code>, <code>changeGateRisk</code>, <code>changeGateBreakGlass</code>) onto Jira Issue Entity Properties and saves FlowLens working-hours schedules in Jira Project Entity Properties.</td>
+          <td><code>write:jira-work</code> <em>(ChangeGate only)</em></td>
+          <td>Syncs non-authoritative string JQL search flags (<code>changeGateApproved</code>, <code>changeGateRisk</code>, <code>changeGateBreakGlass</code>) onto Jira Issue Entity Properties so security teams can filter change requests in native JQL.</td>
         </tr>
       </tbody>
     </table>

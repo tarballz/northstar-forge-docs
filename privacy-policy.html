@@ -35,12 +35,12 @@
     <ul>
       <li><strong>No Names, Emails, or Contact PII Stored:</strong> Neither ChangeGate nor FlowLens stores user names, email addresses, IP addresses, or profile avatars.</li>
       <li><strong>Opaque Atlassian <code>accountId</code> References Only:</strong> When recording a change-control attestation or Four-Eyes peer sign-off, ChangeGate writes only opaque Atlassian <code>accountId</code> identifiers, UTC timestamps, risk classifications, user-entered technical rollback/test notes (customers should avoid entering personal data into free-text technical notes), and SHA-256 integrity hashes into app-isolated Atlassian Forge Storage inside your own Jira Cloud data-residency region, mirroring only non-personal JQL status flags onto Jira Issue Entity Properties.</li>
-      <li><strong>Live Changelog Computation:</strong> FlowLens computes Time-in-Status and capacity metrics ephemerally at view time from your Jira issue changelogs and stores only project-level working-hours configuration (IANA timezone, workdays, start/end hours, and SLA thresholds) in Jira Project Entity Properties.</li>
+      <li><strong>Live Changelog Computation:</strong> FlowLens computes Time-in-Status and capacity metrics ephemerally at view time from your Jira issue changelogs and stores only project-level working-hours configuration (IANA timezone, workdays, start/end hours, and SLA thresholds) in app-isolated Atlassian Forge Storage.</li>
     </ul>
 
     <h2>2. Data Residency, Retention &amp; Deletion</h2>
     <p>
-      Because all configuration and governance metadata is stored inside native Jira Issue and Project Entity Properties within your host Atlassian Cloud instance:
+      Because all configuration and governance metadata is stored inside app-isolated Atlassian Forge Storage and native Jira Issue Entity Properties within your host Atlassian Cloud instance:
     </p>
     <ul>
       <li><strong>Geographic Data Residency:</strong> All data automatically inherits the exact geographic data-residency region configured for your Jira Cloud tenant (US, EU, Australia, Germany, Canada, Singapore, Japan, or other Atlassian-supported regions).</li>

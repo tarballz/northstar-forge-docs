@@ -28,7 +28,7 @@
     <ol>
       <li>In any Jira project sidebar, open <strong>FlowLens Bottleneck &amp; Capacity Matrix</strong>.</li>
       <li>Set your team's IANA timezone (e.g. <code>America/New_York</code>, <code>Europe/London</code>, or <code>UTC</code>) and status SLA threshold in working hours (default <code>16h</code> = 2 working days), then click <strong>Save Working Schedule</strong>.</li>
-      <li>Configuration is stored directly inside your Jira Project Entity Properties (zero external servers, zero Forge KVS usage).</li>
+      <li>Configuration is stored directly inside app-isolated Atlassian Forge Storage (<code>storage:app</code>) with zero external servers and zero Jira write permissions required.</li>
     </ol>
 
     <h2>2. Issue-Level Working Hours &amp; QA Bounce Diagnostics</h2>
