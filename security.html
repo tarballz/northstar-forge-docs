@@ -35,27 +35,31 @@
       </thead>
       <tbody>
         <tr>
+          <td><code>storage:app</code> <em>(ChangeGate)</em></td>
+          <td>Stores authoritative Four-Eyes approvals, project policies, and SHA-256 hash-chained audit ledgers in app-isolated Atlassian Forge Storage so regular Jira users cannot tamper with governance records via Jira's issue-property REST APIs.</td>
+        </tr>
+        <tr>
           <td><code>read:jira-work</code></td>
-          <td>Reads issue summaries, descriptions, assignees, reporters, status changelogs, and project/issue entity properties while respecting user browse permissions (<code>api.asUser()</code>).</td>
+          <td>Reads issue summaries, ADF descriptions (including embedded links), assignees, reporters, status changelogs, and user edit permissions (<code>api.asUser()</code>).</td>
         </tr>
         <tr>
           <td><code>write:jira-work</code></td>
-          <td>Writes ChangeGate cryptographic attestation seals and project governance/working-hours configurations into native Jira Issue and Project Entity Properties.</td>
+          <td>Syncs non-authoritative string JQL search flags (<code>changeGateApproved</code>, <code>changeGateRisk</code>, <code>changeGateBreakGlass</code>) onto Jira Issue Entity Properties and saves FlowLens working-hours schedules in Jira Project Entity Properties.</td>
         </tr>
       </tbody>
     </table>
 
     <h2>2. Cryptographic Controls &amp; CSV Injection Hardening</h2>
     <ul>
-      <li><strong>SHA-256 Hash-Chained Audit Ledger:</strong> ChangeGate seals every attestation, Four-Eyes approval, and Break-Glass override using canonical key-sorted JSON and chained SHA-256 digests (`prevHash -> recordHash`), flagging any out-of-band property modification or post-approval ticket scope edit.</li>
-      <li><strong>Context-Verified Identity:</strong> All Forge resolvers derive actor <code>accountId</code>, <code>issueKey</code>, and <code>projectKey</code> exclusively from Atlassian Forge's signed runtime execution context, preventing client payload spoofing.</li>
+      <li><strong>App-Isolated SHA-256 Hash-Chained Audit Ledger:</strong> ChangeGate seals every attestation, Four-Eyes approval, and 24-hour Break-Glass override using canonical key-sorted JSON and chained SHA-256 digests (<code>prevHash &rarr; recordHash</code>), blocking workflow transitions if either the issue summary, description text, or embedded link URLs mutate after peer sign-off.</li>
+      <li><strong>Context-Verified Identity &amp; Jira Permission Checks:</strong> All Forge resolvers derive actor <code>accountId</code>, <code>issueKey</code>, and <code>projectKey</code> exclusively from Atlassian Forge's signed runtime execution context and verify <code>EDIT_ISSUES</code> permission before recording attestations or approvals.</li>
       <li><strong>OWASP CSV Formula-Injection Protection:</strong> All auditor and engineering CSV exports neutralize leading spreadsheet formula triggers (<code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, <code>\t</code>, <code>\r</code>) before download.</li>
     </ul>
 
-    <h2>3. Vulnerability Disclosure</h2>
+    <h2>3. Private Vulnerability Disclosure</h2>
     <p>
-      To report a suspected security issue, open an advisory ticket on
-      <a href="https://github.com/tarballz/northstar-forge-docs/issues">github.com/tarballz/northstar-forge-docs/issues</a>.
+      To report a suspected security vulnerability privately, submit a confidential GitHub Security Advisory at
+      <a href="https://github.com/tarballz/northstar-forge-docs/security/advisories/new">github.com/tarballz/northstar-forge-docs/security/advisories/new</a>.
       We acknowledge security reports within 24 hours.
     </p>
   </main>
