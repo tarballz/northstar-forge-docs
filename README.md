@@ -1,6 +1,6 @@
-# Northstar Forge — Documentation, Security & Legal Portal
+# Northstar Governance — Documentation, Security & Legal Portal
 
-Public documentation, zero-egress security architecture, privacy policy, end-user terms, and issue/support tracker for **Northstar Forge** Atlassian Marketplace apps:
+Public documentation, zero-egress security architecture, privacy policy, end-user terms, and issue/support tracker for **Northstar Governance** Atlassian Marketplace apps:
 
 - **Portal & Overview:** https://tarballz.github.io/northstar-forge-docs/
 - **ChangeGate (SOC 2 & Four-Eyes Change Control for Jira):** https://tarballz.github.io/northstar-forge-docs/changegate.html
